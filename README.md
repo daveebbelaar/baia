@@ -151,7 +151,7 @@ Not sure what to build? [specs/](specs/) has build plans for small iPhone apps
 anyone can follow along with: a strength log, an interval timer, a habit
 tracker with a widget, a focus timer with a Live Activity, flashcards, a trip
 splitter, plant care, and a mood journal. The strength log was built end to end
-with BAIA, from brief to TestFlight. Copy one into an empty folder and tell
+with BAIA, from the brief to a signed TestFlight build. Copy one into an empty folder and tell
 your agent:
 
 ```text
