@@ -1,0 +1,3 @@
+interface:
+  display_name: "New iOS App"
+  short_description: "Scaffold a SwiftUI iPhone app that builds and tests"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Test iOS App"
+  short_description: "Unit tests, UI flows, and snapshot checks"
