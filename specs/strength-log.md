@@ -1,6 +1,6 @@
 # Strength log
 
-Start a routine, log every set with weight and reps, rest between sets, and see your lifts go up. Replaces: Strong, Hevy. Built end to end with BAIA as Reps, from the brief to a signed TestFlight build.
+Start a routine, log every set with weight and reps, rest between sets, and see your lifts go up. Replaces: Strong, Hevy. Built end to end with BAIA as Reps, from the brief to a build on TestFlight.
 
 ## Brief
 

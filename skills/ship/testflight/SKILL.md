@@ -129,6 +129,10 @@ pick the phone, and Run. With a free Apple Account it works for 7 days.
 
 - `Error Downloading App Information`: no app record for this bundle id.
   Step 3.
+- "Access Unavailable" on Identifiers, no **+** next to Apps, or uploads
+  refused: Apple updated the Program License Agreement. The Account Holder
+  must accept it at https://developer.apple.com/account (Review agreement).
+  It is a legal agreement, so the person accepts it, never the agent.
 - `No profiles for '<bundle id>' were found`: Xcode is not signed in, or the
   team in `project.yml` is not the paid one.
 - Two teams in the keychain (a company and a personal one): the template's

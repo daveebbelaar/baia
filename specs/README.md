@@ -5,7 +5,7 @@ is one app. Give it to your agent and it builds the app for you, from the
 command line, in the iOS Simulator. Pick one and follow along.
 
 Two of them come from real apps. The strength log was built end to end with
-BAIA as Reps, my gym log, from the brief to a signed TestFlight build. Its brief and stories
+BAIA as Reps, my gym log, from the brief to a build on TestFlight. Its brief and stories
 are the ones the agent built from. The interval timer comes from Tabata, the
 interval timer I use for my own workouts, cut down to what fits in version
 one. The rest are the apps people ask for most: habits, focus, flashcards,
