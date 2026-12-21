@@ -19,6 +19,8 @@ BAIA includes 24 skills, a SwiftUI starter project and a working example you can
 
 ## Quick start
 
+[Follow the video in eight steps, from the first prompt to running Tabata on your iPhone.](QUICKSTART.md)
+
 **Tabata** is an iPhone workout timer. You can set work and rest intervals, follow a kettlebell routine or create your own.
 
 We’ll build the app in SwiftUI with Claude Code or Codex, then use [ElevenLabs](examples/tabata/README.md#choose-a-coach) to add a voice coach that counts down and calls out the next exercise over your music.
