@@ -1,6 +1,8 @@
 # Tabata
 
-This is the workout code from my iPhone app. I use it to follow [Samuel Jordan’s kettlebell workout](https://www.youtube.com/watch?v=ptdB52ggDvo) with my own music. You can also create workouts, save sessions and export your history.
+Tabata times work and rest intervals, announces the next exercise and saves each session. Try the preset based on [Samuel Jordan’s kettlebell workout](https://www.youtube.com/watch?v=ptdB52ggDvo) or create your own routine.
+
+We’ll run the SwiftUI app in Xcode’s Simulator, then use ElevenLabs to record a countdown and exercise cues. The app plays the recordings offline and lowers the music while the coach speaks.
 
 ## Run it
 
@@ -36,7 +38,7 @@ afplay go.mp3
 afplay upbeat.mp3
 ```
 
-Compare plain, excited and calm and upbeat. Pick one take for the goblet squat. These commands use the third take and add the other cues for the opening minute.
+Compare the plain take with `[excited]` and `[calm and upbeat]`. Pick one take for the goblet squat. These commands use the third take and add the other cues for the opening minute.
 
 ```bash
 for take in ready countdown swing rest; do

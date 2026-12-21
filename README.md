@@ -4,7 +4,7 @@
 
 ### Build iOS apps with Claude Code or Codex
 
-BAIA includes 24 skills, a SwiftUI starter project and the workout timer from my Tabata app.
+BAIA includes 24 skills, a SwiftUI starter project and a working example you can run in Xcode.
 
 [![iOS 26+](https://img.shields.io/badge/iOS-26%2B-000000?style=flat-square&logo=apple&logoColor=white)](#requirements)
 [![Swift 6](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white)](#requirements)
@@ -19,7 +19,9 @@ BAIA includes 24 skills, a SwiftUI starter project and the workout timer from my
 
 ## Quick start
 
-**Run Tabata.** I use it to follow a kettlebell workout while listening to music. The iPhone reads each cue until you add [coach recordings](examples/tabata/).
+**Tabata** is an iPhone workout timer. You can set work and rest intervals, follow a kettlebell routine or create your own.
+
+We’ll build the app in SwiftUI with Claude Code or Codex, then use [ElevenLabs](examples/tabata/README.md#choose-a-coach) to add a voice coach that counts down and calls out the next exercise over your music.
 
 <p align="center">
   <img src="docs/assets/tabata.png" width="216" alt="Tabata with the 19 minute 40 second kettlebell preset">
@@ -37,9 +39,11 @@ tools/sim.sh --open
 tools/build.sh --run
 ```
 
-Tap **Single kettlebell → Start Workout**. After five seconds of prep, the first swing lasts 40 seconds. Rest for 20 seconds, then start goblet squats. You can also create a workout and review past sessions.
+Tap **Single kettlebell → Start Workout**. After five seconds of prep, do 40 seconds of swings. Rest for 20 seconds, then start goblet squats.
 
-**Build your own app.** [Install one plugin](#install). Open a fresh folder in Claude Code or Codex and ask:
+The example starts with the iPhone’s built-in voice. [Choose a voice in ElevenLabs and add the recordings](examples/tabata/README.md#choose-a-coach) to play them offline.
+
+**Build your own app.** [Install one plugin](#install). Open a fresh folder in Claude Code or Codex and try this prompt.
 
 ```text
 Use BAIA to build a SwiftUI interval timer.
