@@ -36,13 +36,13 @@ Done when every row is checked or does not apply.
 
 ## 1. The release build
 
-`tools/release.sh` uploads TestFlight-only builds. For the store, set
+`tools/release.sh --upload` uploads TestFlight-only builds. For the store, set
 `testFlightInternalTestingOnly` to `false` in `ExportOptions.plist`, set
 `MARKETING_VERSION` in `project.yml` (1.0.0 for the first release), and run
 it. The same build then goes to external testers and to App Review.
 
 ```bash
-tools/test.sh && tools/snap.sh && tools/release.sh
+tools/test.sh && tools/snap.sh && tools/release.sh --upload
 ```
 
 Since April 2026 every upload must be built with Xcode 26 and the iOS 26 SDK.

@@ -17,7 +17,8 @@ struct ItemsView: View {
                         Text("Add your first item to get started.")
                     } actions: {
                         Button("Add Item") { isAdding = true }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(.glassProminent)
+                            .controlSize(.large)
                             .accessibilityIdentifier("items.empty.add")
                     }
                 } else {
@@ -102,7 +103,7 @@ struct ItemEditor: View {
             }
             .onAppear { focused = true }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
     }
 
     private func save() {

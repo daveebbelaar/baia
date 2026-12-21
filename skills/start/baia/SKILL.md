@@ -26,11 +26,12 @@ screen, and the real icon on the simulator's Home Screen.
 | --- | --- |
 | Build and run in the simulator | A Mac with Xcode 26 or later, `brew install xcodegen` |
 | Run on your own iPhone for 7 days at a time | A free Apple Account signed in to Xcode |
-| TestFlight on your iPhone, as long as you like | The Apple Developer Program, US$99 a year |
+| TestFlight on your iPhone, up to 90 days per build | The Apple Developer Program, US$99 a year |
 | The App Store | The same membership, plus a privacy policy URL and an App Review pass |
 
-For personal apps, TestFlight is enough: no review, no store listing, and
-each build runs for 90 days.
+For a solo beta, check that only the owner receives the internal build. Ask before uploading.
+Use the installed SDK for the build and check availability against the deployment target.
+For a workout coach, see the [audio recipe](../../code/ios-integrations/coach.md).
 
 ## Plan
 

@@ -26,11 +26,13 @@ bug, write it into `UITests/FlowTests.swift` before you fix it.
 ```bash
 tools/sim.sh            # boots SIM_DEVICE (default iPhone 17 Pro), status bar 9:41
 tools/sim.sh --udid     # prints the UDID; use it, not "booted"
-tools/sim.sh --open     # also opens Simulator.app for a person
+tools/sim.sh --open     # opens Device Hub (Xcode 27) or Simulator
 ```
 
 `booted` picks any booted device when two are up. Every command below takes
 the UDID: `U=$(tools/sim.sh --udid)`.
+
+In [Device Hub](https://developer.apple.com/documentation/xcode/managing-your-simulated-and-physical-devices-in-device-hub), select the device printed by the script.
 
 ## 2. The Claude desktop simulator panel
 
@@ -53,7 +55,7 @@ not on a physical iPhone. The first use of a device asks the user once.
    to a real account on a simulator the panel shows.
 
 From the terminal CLI there is no panel: use simctl and AXe, or computer use
-on Simulator.app as a last resort. Docs:
+on the simulator window as a last resort. Docs:
 https://code.claude.com/docs/en/desktop-ios-simulator
 
 ## 3. simctl

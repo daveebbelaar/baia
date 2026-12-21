@@ -5,6 +5,8 @@ description: iOS system features for a native iPhone app, such as notifications,
 
 # iOS integrations
 
+For spoken cues over music, use the [workout coach recipe](coach.md).
+
 An iPhone app reaches people through more than its screen: the Lock
 Screen, the Dynamic Island, widgets, Siri, Shortcuts, notifications, and
 Health. This skill picks the API for each entry point, what it costs in

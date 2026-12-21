@@ -6,36 +6,53 @@
   <img alt="BAIA: Build Any iOS App" src="docs/assets/banner-light.png" width="860">
 </picture>
 
-### Describe an app. Have it on your iPhone tonight.
+### Build a native iPhone app with Claude Code or Codex
 
-Agent skills that take a native iPhone app from idea to TestFlight.<br>
-Swift and SwiftUI. Local data. Your agent drives Xcode and the simulator.
+Describe one feature, watch it run in Simulator, then try it on your phone.<br>
+SwiftUI, local data and automated tests. Start with a Mac and Xcode.
 
 [![iOS 26+](https://img.shields.io/badge/iOS-26%2B-000000?style=flat-square&logo=apple&logoColor=white)](#requirements)
-[![Swift 6.2](https://img.shields.io/badge/Swift-6.2-F05138?style=flat-square&logo=swift&logoColor=white)](#requirements)
+[![Swift 6](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white)](#requirements)
 [![24 skills](https://img.shields.io/badge/skills-24-5E5CE6?style=flat-square)](#skills)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square&logo=claude&logoColor=white)](#install)
 [![Codex plugin](https://img.shields.io/badge/Codex-plugin-10A37F?style=flat-square)](#install)
 [![MIT license](https://img.shields.io/badge/license-MIT-F4C430?style=flat-square)](LICENSE)
 
-**[Quick start](#quick-start) · [How it works](#how-it-works) · [The simulator](#how-your-agent-drives-the-simulator) · [Your phone](#from-the-simulator-to-your-phone) · [Skills](#skills) · [Specs](#specs) · [Install](#install)**
+**[Quick start](#quick-start) | [How it works](#how-it-works) | [The simulator](#how-your-agent-drives-the-simulator) | [Your phone](#from-the-simulator-to-your-phone) | [Skills](#skills) | [Specs](#specs) | [Install](#install)**
 
 </div>
 
 ## Quick start
 
+**Try the workout timer.** Play music, put your phone down and hear what to do next.
+The example uses the system voice until you add your own [coach recordings](examples/rounds/).
+Everything runs locally. No paid Apple membership needed for Simulator.
+
+<p align="center">
+  <img src="docs/assets/rounds.png" width="216" alt="Start a kettlebell workout in light mode">
+  <img src="docs/assets/rest.png" width="216" alt="Eight seconds left before the swing, in dark mode">
+</p>
+
+On a Mac with [Xcode, an iPhone runtime and XcodeGen](#requirements), open a terminal in an empty folder.
+
 ```bash
-npx skills@latest add daveebbelaar/baia
+git clone https://github.com/daveebbelaar/baia.git
+./baia/examples/rounds/create.sh
+cd Rounds
+tools/sim.sh --open
+tools/build.sh --run
 ```
 
-Then ask your agent:
+Tap **Start**. One count leads into a 20-second goblet squat, 10 seconds of rest and a 20-second swing.
+The [full workout spec](specs/interval-timer.md) adds custom exercises, presets and history.
+
+**Build your own app.** [Install one plugin](#install). Open a fresh folder in Claude Code or Codex and ask:
 
 ```text
-Build me a strength training log for the gym as an iPhone app.
-Write the user stories, build milestone 1, test it end to end, and get it on TestFlight.
+Use BAIA to plan an iPhone app for my workouts. Start with one screen and one
+exercise. Use the iOS design skill, build it in Simulator and test pause and resume.
+Show me the results in light and dark. Stop before signing or uploading.
 ```
-
-Not sure where to start? Type `/baia`. It looks at your project and picks the next skill.
 
 ## How it works
 
@@ -59,7 +76,7 @@ It scaffolds a SwiftUI app that builds and tests on the first run, then builds o
 
 **3. Ship**
 
-It archives a signed build and uploads it to TestFlight. Open TestFlight on your iPhone and the app is there. When you want, it prepares the App Store listing too.
+Try a free device install or distribute a beta to yourself with TestFlight. You choose when to upload. A public release is a separate step.
 
 </td>
 </tr>
@@ -74,13 +91,12 @@ snapshot tests, an Icon Composer icon, and scripts for every step:
 tools/build.sh --run -APP_STORE memory -APP_SEED 1   # build, install, launch with sample data
 tools/test.sh                                         # unit tests + end-to-end UI flows
 tools/snap.sh                                         # every screen, light and dark, as PNGs
-tools/release.sh                                      # signed archive, uploaded to TestFlight
+tools/release.sh --archive                            # optional signed archive, no upload
 ```
 
 ## How your agent drives the simulator
 
-The iOS Simulator is a Mac process, so an agent can do everything a person
-does with it, without a person at the keyboard:
+Xcode provides Simulator. With Claude Code or Codex, run `tools/sim.sh --open` to open Device Hub (Xcode 27) or Simulator. Select the printed iPhone in Device Hub. Check hardware, music playback and interruptions on a real phone.
 
 - **The Claude desktop app** has a built-in simulator panel. Claude builds the
   app, launches it, and you watch every tap live next to the chat. It drives
@@ -103,12 +119,12 @@ so all of them can find it.
 
 | Where | What you need | Good for |
 | --- | --- | --- |
-| The simulator | A Mac with Xcode 26 | Building and testing, every day |
+| The simulator | A Mac with Xcode 26 or later and an iOS 26+ runtime | Building and testing, every day |
 | Your iPhone, plugged in | A free Apple Account | A quick try. The install expires after 7 days |
-| **TestFlight** | **Apple Developer Program, US$99 a year** | **Personal apps. No review, no listing, each build runs 90 days, updates install on their own** |
+| **TestFlight** | **Apple Developer Program, US$99 a year** | Private internal testing for up to 90 days per build. Automatic updates are optional. |
 | The App Store | The same membership, a privacy policy, App Review | Apps other people find and install |
 
-For an app only you use, TestFlight is all you need. The
+For a solo beta, choose **TestFlight Internal Only** and assign the build to a group containing just you. Check all other groups and automatic distribution first. The
 [`testflight`](skills/ship/testflight/SKILL.md) skill covers the membership,
 signing, the one-time App Store Connect record, the upload, and the tester
 group. The [`app-store`](skills/ship/app-store/SKILL.md) skill takes it the
@@ -206,8 +222,8 @@ baia/scripts/link-skills.sh       # links every skill into ~/.claude/skills and 
 
 ## Requirements
 
-- A Mac with macOS 26 or later
-- Xcode 26 or later (the agent drives it; you rarely open it)
+- A Mac with macOS 26 or later and Git configured for local commits
+- [Xcode](https://developer.apple.com/xcode/system-requirements/) 26 or later with an iOS 26+ simulator runtime. Open Xcode once to finish setup. Tested with Xcode 27.3 and an iOS 26.5 iPhone 17 Pro simulator.
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
 - An agent that supports skills: Claude Code, Codex, Cursor, Gemini CLI
 - For TestFlight and the App Store: the [Apple Developer Program](https://developer.apple.com/programs/)

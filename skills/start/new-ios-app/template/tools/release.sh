@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Archives a Release build and uploads it to App Store Connect for TestFlight.
-# Usage: tools/release.sh            archive and upload
+# Usage: tools/release.sh --upload   archive and upload
 #        tools/release.sh --archive  archive only (checks signing, uploads nothing)
 # Needs: a paid Apple Developer team (DEVELOPMENT_TEAM in project.yml), Xcode
 # signed in to that Apple Account (Xcode > Settings > Accounts), and an app
@@ -8,6 +8,10 @@
 # ExportOptions.plist uploads for internal testing only and lets App Store
 # Connect pick the next build number.
 set -euo pipefail
+if [[ $# != 1 || ( "$1" != --upload && "$1" != --archive ) ]]; then
+  echo "Choose --archive to archive locally or --upload to send a build to Apple." >&2
+  exit 2
+fi
 source ${0:A:h}/common.sh
 generate
 archive=~/Library/Developer/$app/$app.xcarchive

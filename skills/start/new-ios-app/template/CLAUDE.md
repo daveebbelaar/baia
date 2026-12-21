@@ -43,7 +43,7 @@ database. No server, no account.
 
 ## Ship
 
-- TestFlight: `tools/release.sh` archives and uploads (testflight skill).
+- TestFlight: `tools/release.sh --upload` archives and uploads (testflight skill).
 - App Store: the app-store skill.
 - `PrivacyInfo.xcprivacy` lists every required-reason API and data type the app uses. Update it with the feature.
 

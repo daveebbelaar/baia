@@ -1,6 +1,6 @@
 ---
 name: ios-design
-description: Design rules that make a SwiftUI app look and feel like a native iPhone app on iOS 26, from Apple's eight design principles to Liquid Glass, tab bars, navigation, sheets, lists, toolbars, search, touch, type, color, and dark mode. Use when building or reviewing any screen, tab bar, toolbar, sheet, list, form, or settings screen, or when the user asks for a more native, Apple-like, or better designed app.
+description: Design rules that make a SwiftUI app look and feel like a native iPhone app on iOS 26 and later, from Apple's eight design principles to Liquid Glass, tab bars, navigation, sheets, lists, toolbars, search, touch, type, color, and dark mode. Use when building or reviewing any screen, tab bar, toolbar, sheet, list, form, or settings screen, or when the user asks for a more native, Apple-like, or better designed app.
 ---
 
 # iOS design
@@ -91,6 +91,20 @@ A to-do app lives in its add sheet.
 - Progressive disclosure: an empty screen shows one
   `ContentUnavailableView` with the first action. Filters appear once
   there is content.
+
+## SDK and accessibility check
+
+Read the deployment target from `project.yml` and run `xcodebuild -version` and
+`xcrun --sdk iphoneos --show-sdk-version`. Check [Apple’s current adoption guide](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass)
+and the [HIG](https://developer.apple.com/design/human-interface-guidelines/) before a redesign.
+Use the latest installed stable SDK. Guard newer APIs with availability checks.
+Run both the minimum supported runtime and the latest available one. Report missing runtimes.
+
+On a timer, keep the digits and exercise on a plain surface. Give Start the prominent
+system glass style. Keep Reset secondary, with a spoken label and a separate hit target.
+Check VoiceOver order, text and contrast with Reduce Transparency, Reduce Motion and
+Increase Contrast. Read the exercise and phase without color. Avoid announcing every tick.
+Test with a long exercise name, the largest text size and the smallest supported screen.
 
 ## Liquid Glass
 
@@ -196,13 +210,12 @@ Run `tools/snap.sh`. It writes `/tmp/<App>-shots/<screen>-light.png` and
 a screen there for each tab, pushed detail, sheet at each detent, empty
 state, and the keyboard up on each form. Then check by hand:
 
-- The smallest iPhone: `SIM_DEVICE="iPhone SE (3rd generation)"
-  SNAP_DIR=/tmp/<App>-shots-se tools/snap.sh`. Its PNGs are 2x, the
-  others 3x.
+- Pick the smallest supported iPhone available in `xcrun simctl list devices available`.
+  Example: `SIM_DEVICE="iPhone 17e" SNAP_DIR=/tmp/<App>-shots-small tools/snap.sh`.
 - The largest text: `xcrun simctl ui "$(tools/sim.sh --udid)"
   content_size accessibility-extra-extra-extra-large`, then
-  `SNAP_DIR=/tmp/<App>-shots-ax5 tools/snap.sh`, then set it back to
-  `large` the same way.
+  `SNAP_DIR=/tmp/<App>-shots-ax5 tools/snap.sh`, then restore the previous
+  size. Record it before changing the simulator.
 
 Open the PNGs with the Read tool. Look for clipped or truncated text,
 controls under the home indicator, content hidden behind bars at rest,

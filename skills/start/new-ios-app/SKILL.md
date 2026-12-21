@@ -46,7 +46,7 @@ the terminal. You can still open the project in Xcode any time.
     snap.sh              runs SnapshotTests, writes /tmp/<AppName>-shots/
     grid-lint.sh         flags spacing off the 4 pt grid
     icon_review.sh       renders every icon look into one PNG
-    release.sh           archive + upload to App Store Connect
+    release.sh           --archive for a local archive, --upload to send it to Apple
 ```
 
 ## Steps
