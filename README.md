@@ -23,7 +23,7 @@ BAIA includes 24 skills, a SwiftUI starter project and a working example you can
 
 **Tabata** is an iPhone workout timer. You can set work and rest intervals, follow a kettlebell routine or create your own.
 
-We’ll build the app in SwiftUI with Claude Code or Codex, then use [ElevenLabs](examples/tabata/README.md#choose-a-coach) to add a voice coach that counts down and calls out the next exercise over your music.
+We’ll build the app in SwiftUI with Claude Code or Codex, then use [ElevenLabs](https://try.elevenlabs.io/datalumina) to add a voice coach that counts down and calls out the next exercise over your music.
 
 <p align="center">
   <img src="docs/assets/tabata.png" width="216" alt="Tabata with the 19 minute 40 second kettlebell preset">
@@ -43,7 +43,7 @@ tools/build.sh --run
 
 Tap **Single kettlebell → Start Workout**. After five seconds of prep, do 40 seconds of swings. Rest for 20 seconds, then start goblet squats.
 
-The example starts with the iPhone’s built-in voice. [Choose a voice in ElevenLabs and add the recordings](examples/tabata/README.md#choose-a-coach) to play them offline.
+The example starts with the iPhone’s built-in voice. Choose a voice in [ElevenLabs](https://try.elevenlabs.io/datalumina) and [add the recordings](examples/tabata/README.md#choose-a-coach) to play them offline.
 
 **Build your own app.** [Install one plugin](#install). Open a fresh folder in Claude Code or Codex and try this prompt.
 

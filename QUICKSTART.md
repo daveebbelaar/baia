@@ -10,7 +10,7 @@ To run Tabata on your own iPhone for free, skip steps 3–5 and stop at step 6.
 
 **2. Test the timer.** Tap **Single kettlebell → Start Workout**. Pause during swings, wait and resume. Check that the timer picks up where it stopped and you can read it at arm’s length.
 
-**3. Pick a coach (optional).** Tabata starts with iPhone speech. For the voice in the video, choose [Alex - Basketball Coach](https://elevenlabs.io/app/voice-library?search=ePEc9tlhrIO7VRkiOlQN) in the ElevenLabs Voice Library. Use Eleven v4.
+**3. Pick a coach (optional).** Tabata starts with iPhone speech. For the voice in the video, choose [Alex - Basketball Coach](https://try.elevenlabs.io/datalumina) in the ElevenLabs Voice Library. Use Eleven v4.
 
 **4. Compare three takes.** [Generate the clips](examples/tabata/README.md#choose-a-coach) on your Mac. This uses credits. Try “Goblet squat. Go!” plain, then with `[excited]` and `[calm and upbeat]`. Record “Three, two, one” in one take.
 
