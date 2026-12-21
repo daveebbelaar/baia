@@ -1,23 +1,21 @@
-# Build an iPhone workout timer
+# Build an iPhone app in eight steps
 
-To run Tabata on your own iPhone for free, skip steps 3–5 and stop at step 6.
+Start with one thing you want the app to do. You can run it on your own iPhone with a free Apple Account. TestFlight is optional.
 
-[Set up Xcode and XcodeGen](README.md#requirements), [install BAIA](README.md#install) in Claude Code or Codex, then clone and open this repo.
+**1. Set up your Mac.** Install [Xcode](https://developer.apple.com/xcode/), open it once and download an iOS Simulator runtime. Install XcodeGen with `brew install xcodegen`. Check the [requirements](README.md#requirements) before you start.
 
-**1. Describe the workout.** Paste this into your coding assistant.
+**2. Install Build Any iOS App.** Follow the [Claude Code or Codex instructions](README.md#install) for the tool you use. Open a new, empty folder in that tool.
 
-> Use BAIA to run the Tabata example in Simulator. Create the project beside this repo with a unique bundle ID. Keep the Single kettlebell preset. I want five seconds to get ready, 40 seconds of swings, 20 seconds of rest, then goblet squats.
+**3. Describe the first version.** Replace the brackets and paste this prompt.
 
-**2. Test the timer.** Tap **Single kettlebell → Start Workout**. Pause during swings, wait and resume. Check that the timer picks up where it stopped and you can read it at arm’s length.
+> Use BAIA to build a native iPhone app called [name] for [who will use it]. I want to [one action]. When I do that, I should see [result]. Ask me about anything unclear. Show me the first screen and a short test plan before you write code.
 
-**3. Pick a coach (optional).** Tabata starts with iPhone speech. For the voice in the video, choose [Alex - Basketball Coach](https://try.elevenlabs.io/datalumina) in the ElevenLabs Voice Library. Use Eleven v4.
+**4. Build the first screen.** Review the plan. Ask BAIA to create the SwiftUI project with a unique bundle ID, build the first feature and run it in [Simulator](README.md#test-in-simulator). Check that you can complete the action from step 3.
 
-**4. Compare three takes.** [Generate the clips](examples/tabata/README.md#choose-a-coach) on your Mac. This uses credits. Try “Goblet squat. Go!” plain, then with `[excited]` and `[calm and upbeat]`. Record “Three, two, one” in one take.
+**5. Test and refine it.** Try an empty screen, a mistake and a restart. Describe what you saw and what you expected. Ask BAIA to fix one issue, add a test and run it again. Check larger text, dark mode and the [Home Screen icon](skills/design/app-icon/SKILL.md).
 
-**5. Add the audio.** Install your picks and rebuild. Keep the API key on your Mac. In Tabata, open **Settings → Workout Coach → Alex**, then **Preview Workout Coach**.
+**6. Run it on your iPhone.** Sign in to Xcode with your [Apple Account](https://developer.apple.com/help/account/basics/about-your-developer-account/). Ask BAIA to set your team in `project.yml` and regenerate the project. Connect and trust your iPhone. Open the generated `.xcodeproj`, select your phone, enable Developer Mode if prompted and press **⌘R**. With a free Personal Team, run it again after seven days.
 
-**6. Run on your iPhone.** Sign in to Xcode with a [free Apple Account](https://developer.apple.com/help/account/basics/about-your-developer-account/). Ask BAIA to set your Personal Team in `project.yml` and regenerate the project. Connect and unlock your phone. Open `Tabata.xcodeproj`, select your phone, enable Developer Mode if prompted and press **⌘R**. Play music during a workout. Listen for the volume to dip and recover. Run again from Xcode after seven days.
+**7. Set up a private beta (optional).** [Apple Developer Program membership](https://developer.apple.com/programs/) costs US$99 a year. Switch to your paid team. [Register your bundle ID and create an app record](skills/ship/testflight/SKILL.md#steps). Check automatic distribution. Archive and upload as **TestFlight Internal Only**. Assign the build to a group containing just you. Accept the invitation on your iPhone and tap **Install** in [TestFlight](https://apps.apple.com/us/app/testflight/id899247664).
 
-**7. Install via TestFlight (optional).** Join the [Apple Developer Program](https://developer.apple.com/programs/) for US$99 a year. Switch to your paid team. [Register the bundle ID and create the app record](skills/ship/testflight/SKILL.md#steps) once. Check automatic distribution. Archive and upload as **TestFlight Internal Only**. Assign the build to a group containing only you. Open the invitation on your iPhone and tap **Install** in [TestFlight](https://apps.apple.com/us/app/testflight/id899247664). Each build lasts [up to 90 days](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/).
-
-**8. Add a feature.** Ask BAIA for a ten-minute Stretch routine. Test in Simulator, then run again from Xcode or upload a new build to the same group and tap **Update** in TestFlight.
+**8. Update your app.** Ask for one improvement and repeat the original test. Run from Xcode again, or [upload a new build](skills/ship/testflight/SKILL.md#later-builds) to the same group and tap **Update** in TestFlight. Each beta build lasts [up to 90 days](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/).

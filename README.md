@@ -13,17 +13,25 @@ BAIA includes 24 skills, a SwiftUI starter project and a working example you can
 [![Codex plugin](https://img.shields.io/badge/Codex-plugin-10A37F?style=flat-square)](#install)
 [![MIT license](https://img.shields.io/badge/license-MIT-F4C430?style=flat-square)](LICENSE)
 
-**[Quick start](#quick-start) | [How it works](#how-it-works) | [The simulator](#test-in-simulator) | [Your phone](#from-the-simulator-to-your-phone) | [Skills](#skills) | [Specs](#specs) | [Install](#install)**
+**[Quick start](QUICKSTART.md) | [Example](#example-from-the-video) | [How it works](#how-it-works) | [The simulator](#test-in-simulator) | [Your phone](#from-the-simulator-to-your-phone) | [Skills](#skills) | [Specs](#specs) | [Install](#install)**
 
 </div>
 
 ## Quick start
 
-[Follow the video in eight steps, from the first prompt to running Tabata on your iPhone.](QUICKSTART.md)
+[Follow the eight-step guide](QUICKSTART.md) to build your first screen, test it in Simulator and install the app on your iPhone.
 
-**Tabata** is an iPhone workout timer. You can set work and rest intervals, follow a kettlebell routine or create your own.
+1. [Set up Xcode and XcodeGen](#requirements) on your Mac.
+2. [Install BAIA](#install) in Claude Code or Codex and open an empty folder.
+3. Replace the brackets in this prompt.
 
-We’ll build the app in SwiftUI with Claude Code or Codex, then use [ElevenLabs](https://try.elevenlabs.io/datalumina) to add a voice coach that counts down and calls out the next exercise over your music.
+> Use BAIA to build a native iPhone app called [name] for [who will use it]. I want to [one action]. When I do that, I should see [result]. Ask me about anything unclear. Show me the first screen and a short test plan before you write code.
+
+Once the plan looks right, ask BAIA to build it and [run it in Simulator](#test-in-simulator). Try the action yourself, then [install it on your iPhone](#from-the-simulator-to-your-phone).
+
+## Example from the video
+
+[Tabata](examples/tabata/README.md) is a workout timer with work and rest intervals. Run the kettlebell preset or create a routine. The app starts with iPhone speech. You can use [ElevenLabs](https://try.elevenlabs.io/datalumina) to [add a voice coach](examples/tabata/README.md#choose-a-coach) that calls out the next exercise over your music.
 
 <p align="center">
   <img src="docs/assets/tabata.png" width="216" alt="Tabata with the 19 minute 40 second kettlebell preset">
@@ -31,28 +39,7 @@ We’ll build the app in SwiftUI with Claude Code or Codex, then use [ElevenLabs
   <img src="docs/assets/break.png" width="216" alt="Rest between the swing and the goblet squat">
 </p>
 
-On a Mac with [Xcode, an iPhone runtime and XcodeGen](#requirements), open a terminal in an empty folder.
-
-```bash
-git clone https://github.com/daveebbelaar/baia.git
-./baia/examples/tabata/create.sh
-cd Tabata
-tools/sim.sh --open
-tools/build.sh --run
-```
-
-Tap **Single kettlebell → Start Workout**. After five seconds of prep, do 40 seconds of swings. Rest for 20 seconds, then start goblet squats.
-
-The example starts with the iPhone’s built-in voice. Choose a voice in [ElevenLabs](https://try.elevenlabs.io/datalumina) and [add the recordings](examples/tabata/README.md#choose-a-coach) to play them offline.
-
-**Build your own app.** [Install one plugin](#install). Open a fresh folder in Claude Code or Codex and try this prompt.
-
-```text
-Use BAIA to build a SwiftUI interval timer.
-Start with one exercise. Add pause and resume.
-Run it in Simulator and test both buttons.
-Stop before signing or uploading.
-```
+[Run the Tabata example](examples/tabata/README.md#run-it) · [Choose a coach](examples/tabata/README.md#choose-a-coach)
 
 ## How it works
 
@@ -71,7 +58,7 @@ Xcode includes Simulator. In Claude Desktop, you can open it next to the chat. I
 | Save screenshots | `tools/snap.sh` |
 | Archive locally | `tools/release.sh --archive` |
 
-For Tabata, pause the timer mid-swing. Wait a few seconds and resume. Check that the time held while paused. Test music and headphones on an iPhone.
+Repeat the main action after closing and reopening the app. Test features that need real hardware on your iPhone.
 
 ## From the simulator to your phone
 
