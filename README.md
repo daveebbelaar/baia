@@ -1,15 +1,10 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.png">
-  <img alt="BAIA: Build Any iOS App" src="docs/assets/banner-light.png" width="860">
-</picture>
+<img alt="BAIA · Build Any iOS App" src="docs/assets/banner-frost.png" width="860">
 
-### Build a native iPhone app with Claude Code or Codex
+### Build iOS apps with Claude Code or Codex
 
-Describe one feature, watch it run in Simulator, then try it on your phone.<br>
-SwiftUI, local data and automated tests. Start with a Mac and Xcode.
+BAIA includes 24 skills, a SwiftUI starter project and the workout timer from my Tabata app.
 
 [![iOS 26+](https://img.shields.io/badge/iOS-26%2B-000000?style=flat-square&logo=apple&logoColor=white)](#requirements)
 [![Swift 6](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white)](#requirements)
@@ -18,102 +13,59 @@ SwiftUI, local data and automated tests. Start with a Mac and Xcode.
 [![Codex plugin](https://img.shields.io/badge/Codex-plugin-10A37F?style=flat-square)](#install)
 [![MIT license](https://img.shields.io/badge/license-MIT-F4C430?style=flat-square)](LICENSE)
 
-**[Quick start](#quick-start) | [How it works](#how-it-works) | [The simulator](#how-your-agent-drives-the-simulator) | [Your phone](#from-the-simulator-to-your-phone) | [Skills](#skills) | [Specs](#specs) | [Install](#install)**
+**[Quick start](#quick-start) | [How it works](#how-it-works) | [The simulator](#test-in-simulator) | [Your phone](#from-the-simulator-to-your-phone) | [Skills](#skills) | [Specs](#specs) | [Install](#install)**
 
 </div>
 
 ## Quick start
 
-**Try the workout timer.** Play music, put your phone down and hear what to do next.
-The example uses the system voice until you add your own [coach recordings](examples/rounds/).
-Everything runs locally. No paid Apple membership needed for Simulator.
+**Run Tabata.** I use it to follow a kettlebell workout while listening to music. The iPhone reads each cue until you add [coach recordings](examples/tabata/).
 
 <p align="center">
-  <img src="docs/assets/rounds.png" width="216" alt="Start a kettlebell workout in light mode">
-  <img src="docs/assets/rest.png" width="216" alt="Eight seconds left before the swing, in dark mode">
+  <img src="docs/assets/tabata.png" width="216" alt="Tabata with the 19 minute 40 second kettlebell preset">
+  <img src="docs/assets/swing.png" width="216" alt="The first swing interval with goblet squats up next">
+  <img src="docs/assets/break.png" width="216" alt="Rest between the swing and the goblet squat">
 </p>
 
 On a Mac with [Xcode, an iPhone runtime and XcodeGen](#requirements), open a terminal in an empty folder.
 
 ```bash
 git clone https://github.com/daveebbelaar/baia.git
-./baia/examples/rounds/create.sh
-cd Rounds
+./baia/examples/tabata/create.sh
+cd Tabata
 tools/sim.sh --open
 tools/build.sh --run
 ```
 
-Tap **Start**. One count leads into a 20-second goblet squat, 10 seconds of rest and a 20-second swing.
-The [full workout spec](specs/interval-timer.md) adds custom exercises, presets and history.
+Tap **Single kettlebell → Start Workout**. After five seconds of prep, the first swing lasts 40 seconds. Rest for 20 seconds, then start goblet squats. You can also create a workout and review past sessions.
 
 **Build your own app.** [Install one plugin](#install). Open a fresh folder in Claude Code or Codex and ask:
 
 ```text
-Use BAIA to plan an iPhone app for my workouts. Start with one screen and one
-exercise. Use the iOS design skill, build it in Simulator and test pause and resume.
-Show me the results in light and dark. Stop before signing or uploading.
+Use BAIA to build a SwiftUI interval timer.
+Start with one exercise. Add pause and resume.
+Run it in Simulator and test both buttons.
+Stop before signing or uploading.
 ```
 
 ## How it works
 
-<table>
-<tr>
-<td width="33%" valign="top">
+1. **Plan.** Pick the first feature and write down how to test it.
+2. **Build.** Create the SwiftUI project with XcodeGen. Run it in Simulator after each change.
+3. **Test on your iPhone.** Install from Xcode or invite yourself to a private TestFlight beta.
 
-**1. Plan**
+## Test in Simulator
 
-Your agent writes a one-page brief and user stories with checkable acceptance lines, in milestones. Or it clones an app you like from its screenshots.
+Xcode includes Simulator. In Claude Desktop, you can open it next to the chat. In Codex, run `tools/sim.sh --open`. On Xcode 27, select the iPhone listed in the terminal in Device Hub.
 
-</td>
-<td width="33%" valign="top">
+| Task | Command |
+| --- | --- |
+| Run the app | `tools/build.sh --run` |
+| Run unit and UI tests | `tools/test.sh` |
+| Save screenshots | `tools/snap.sh` |
+| Archive locally | `tools/release.sh --archive` |
 
-**2. Build**
-
-It scaffolds a SwiftUI app that builds and tests on the first run, then builds one story per commit. Before each commit it runs the tests and snapshots every screen in light and dark.
-
-</td>
-<td width="33%" valign="top">
-
-**3. Ship**
-
-Try a free device install or distribute a beta to yourself with TestFlight. You choose when to upload. A public release is a separate step.
-
-</td>
-</tr>
-</table>
-
-Every app starts from the same template: an XcodeGen project (plain text, no
-`.pbxproj` edits), a SwiftData database, a logic package with unit tests that
-run on the Mac in seconds, XCUITest flows that tap through the real app,
-snapshot tests, an Icon Composer icon, and scripts for every step:
-
-```bash
-tools/build.sh --run -APP_STORE memory -APP_SEED 1   # build, install, launch with sample data
-tools/test.sh                                         # unit tests + end-to-end UI flows
-tools/snap.sh                                         # every screen, light and dark, as PNGs
-tools/release.sh --archive                            # optional signed archive, no upload
-```
-
-## How your agent drives the simulator
-
-Xcode provides Simulator. With Claude Code or Codex, run `tools/sim.sh --open` to open Device Hub (Xcode 27) or Simulator. Select the printed iPhone in Device Hub. Check hardware, music playback and interruptions on a real phone.
-
-- **The Claude desktop app** has a built-in simulator panel. Claude builds the
-  app, launches it, and you watch every tap live next to the chat. It drives
-  the simulator directly: no screen recording or accessibility permission.
-- **`xcrun simctl`** boots devices, installs and launches the app, opens deep
-  links, sends push notifications, grants permissions, switches dark mode and
-  text size, sets the status bar to 9:41, takes screenshots, and streams logs.
-- **[AXe](https://github.com/cameroncooke/AXe)** taps and types by
-  accessibility identifier from any agent's shell.
-- **[MobileBuildMCP](https://github.com/getsentry/MobileBuildMCP)** (formerly
-  XcodeBuildMCP) adds build, run, and debug tools over MCP for Claude Code and
-  Codex.
-- **XCUITest** turns every flow worth keeping into a test, so it stays fixed.
-
-The [`drive-simulator`](skills/ship/drive-simulator/SKILL.md) skill picks the
-right one, and every control in a BAIA app has an `accessibilityIdentifier`
-so all of them can find it.
+For Tabata, pause the timer mid-swing. Wait a few seconds and resume. Check that the time held while paused. Test music and headphones on an iPhone.
 
 ## From the simulator to your phone
 
@@ -215,7 +167,7 @@ npx skills@latest add daveebbelaar/baia --skill=testflight
 
 ```bash
 git clone https://github.com/daveebbelaar/baia.git
-baia/scripts/link-skills.sh       # links every skill into ~/.claude/skills and ~/.agents/skills
+baia/scripts/link-skills.sh
 ```
 
 </details>

@@ -1,6 +1,7 @@
 """Generate one short cue on the Mac. No key or API call in the iPhone app."""
 import argparse
 import getpass
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,9 +15,21 @@ LINES = {
     "go": "[excited] Goblet squat. Go!",
     "gentle": "[gently] Goblet squat. Go!",
     "upbeat": "[calm and upbeat] Goblet squat. Go!",
+    "ready": "Get ready.",
     "swing": "[calm and upbeat] Swing. Go!",
     "done": "[warmly] Workout complete. Great work.",
-    "rest": "[calmly] Rest. Next up, swing.",
+    "rest": "[calmly] Rest. Next up, Goblet squat.",
+}
+
+
+# Tabata looks up audio by the words in Workout.announcement, without tags.
+CUES = {
+    "countdown": "3, 2, 1",
+    "ready": "Get ready. First up, Swing.",
+    "rest": "Rest. Next up, Goblet squat.",
+    "swing": "Swing. Go!",
+    "done": "Workout complete. Great work.",
+    **{key: "Goblet squat. Go!" for key in ("plain", "go", "gentle", "upbeat")},
 }
 
 
@@ -24,10 +37,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("take", choices=LINES)
     parser.add_argument("--generate", action="store_true", help="spend credits and save MP3")
+    parser.add_argument("--install", type=Path, metavar="APP", help="copy an existing take into the App folder")
     args = parser.parse_args()
+    if args.generate and args.install:
+        parser.error("Listen before installing. Choose one operation.")
     output = Path(args.take + ".mp3")
     payload = {"model_id": "eleven_v4", "text": LINES[args.take]}
     print(VOICE, payload)
+    if args.install:
+        if not (args.install / "Workout.swift").exists():
+            parser.error("Pass the generated Tabata/App folder.")
+        audio = output.read_bytes()
+        dest = args.install / "CoachAudio" / "Alex"
+        dest.mkdir(parents=True, exist_ok=True)
+        name = hashlib.sha256(CUES[args.take].encode()).hexdigest() + ".mp3"
+        (dest / name).write_bytes(audio)
+        print(f"Installed {output} for {CUES[args.take]}")
+        return
     if not args.generate:
         return
     if output.exists():
